@@ -1,0 +1,41 @@
+[window]
+# Bikin super bening seperti kaca (0.25 - 0.35 adalah sweet spot kaca)
+opacity = 0.28
+blur = true
+decorations = "None"
+padding = { x = 20, y = 20 }
+
+[colors.primary]
+# Tint kaca biru langit-violet bening
+background = "#e0e7ff"
+# Teks gelap tajam agar tetap terbaca jelas di atas kaca bening
+foreground = "#0f172a"
+
+[colors.cursor]
+text = "#ffffff"
+cursor = "#ec4899"
+
+[colors.selection]
+text = "#0f172a"
+background = "#bfdbfe"
+
+[colors.normal]
+black   = "#1e1b4b"
+red     = "#e11d48"
+green   = "#0284c7"
+yellow  = "#7c3aed"
+blue    = "#2563eb"
+magenta = "#db2777"
+cyan    = "#0891b2"
+white   = "#f8fafc"
+
+[colors.bright]
+black   = "#312e81"
+red     = "#f43f5e"
+green   = "#0ea5e9"
+yellow  = "#8b5cf6"
+blue    = "#3b82f6"
+magenta = "#ec4899"
+cyan    = "#06b6d4"
+white   = "#ffffff"
+

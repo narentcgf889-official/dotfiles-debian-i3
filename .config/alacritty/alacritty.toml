@@ -1,0 +1,61 @@
+# ==========================================
+# ALACRITTY CONFIG: DARK SMOKED GLASS
+# Palette: Blue, Violet, Sky Blue, Pink
+# ==========================================
+
+[window]
+# Opacity 0.78 pas banget menahan silau wallpaper terang tapi tetap tembus cahaya
+opacity = 0.78
+padding = { x = 18, y = 18 }
+
+[colors.primary]
+# Background gelap deep indigo-violet untuk meredam silau wallpaper
+background = "#0f0d1e"
+# Teks utama putih kebiruan lembut yang tajam terbaca
+foreground = "#e4e8ff"
+
+[colors.cursor]
+text = "#0f0d1e"
+cursor = "#ff7eb6" # Vibrant Pink
+
+[colors.selection]
+text = "#ffffff"
+background = "#4c3b8c" # Deep Violet
+
+# Warna Normal
+[colors.normal]
+black   = "#1a1736"
+red     = "#ff6b9d" # Pink Coral
+green   = "#5ce1e6" # Aqua / Sky Blue
+yellow  = "#c792ea" # Soft Violet
+blue    = "#548cff" # Vibrant Blue
+magenta = "#ff7eb6" # Pastel Pink
+cyan    = "#7ce8ff" # Bright Sky Blue
+white   = "#d8deff"
+
+# Warna Terang (Bright)
+[colors.bright]
+black   = "#5b558f"
+red     = "#ff85b3" # Light Pink
+green   = "#80f5ff" # Ice Sky Blue
+yellow  = "#dca8ff" # Light Violet
+blue    = "#7aa8ff" # Soft Blue
+magenta = "#ffa3cc" # Baby Pink
+cyan    = "#a6f0ff" # Pale Sky Blue
+white   = "#ffffff"
+
+
+[font]
+size = 11.0
+
+[font.normal]
+family = "Iosevka Nerd Font"
+style = "Regular"
+
+[font.bold]
+family = "Iosevka Nerd Font"
+style = "Bold"
+
+[font.italic]
+family = "Iosevka Nerd Font"
+style = "Italic"

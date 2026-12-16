@@ -1,0 +1,194 @@
+# ==========================================
+# I3 CONFIG LENGKAP - HYPRLAND STYLE
+# ==========================================
+
+# Set tombol Mod ke tombol Windows (Mod4)
+set $mod Mod4
+
+# Font sistem & titlebar
+font pango:JetBrainsMono Nerd Font 10
+
+# Gunakan Mouse+$mod untuk geser & resize jendela floating
+floating_modifier $mod
+tiling_drag modifier titlebar
+
+# ==========================================
+# 1. KEYBINDINGS UTAMA (ALA HYPRLAND)
+# ==========================================
+
+# Run Terminal (Win + Q)
+bindsym $mod+q exec alacritty
+
+# App Launcher Rofi (Win + R)
+bindsym $mod+r exec --no-startup-id ~/.config/rofi/launchers/type-7/launcher.sh
+
+# Kill Task / Tutup Jendela (Win + C)
+bindsym $mod+c kill
+
+# Toggle Floating (Win + V)
+bindsym $mod+v floating toggle
+
+# Fullscreen (Win + M)
+bindsym $mod+m fullscreen toggle
+
+# ==========================================
+# 2. NAVIGASI, PINDAH & RESIZE JENDELA
+# ==========================================
+
+# Pindah Fokus Jendela (Win + Arrow Keys)
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# Pindah Posisi Jendela (Win + Shift + Arrow Keys)
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# Resize Jendela Langsung (Win + Ctrl + Arrow Keys)
+bindsym $mod+Ctrl+Left resize shrink width 5 px or 5 ppt
+bindsym $mod+Ctrl+Down resize grow height 5 px or 5 ppt
+bindsym $mod+Ctrl+Up resize shrink height 5 px or 5 ppt
+bindsym $mod+Ctrl+Right resize grow width 5 px or 5 ppt
+
+# ==========================================
+# 3. WORKSPACE & SPECIAL WORKSPACE (SCRATCHPAD)
+# ==========================================
+
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+set $ws6 "6"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+set $ws10 "10"
+
+# Pindah ke Workspace (Win + 1..0)
+bindsym $mod+1 workspace number $ws1
+bindsym $mod+2 workspace number $ws2
+bindsym $mod+3 workspace number $ws3
+bindsym $mod+4 workspace number $ws4
+bindsym $mod+5 workspace number $ws5
+bindsym $mod+6 workspace number $ws6
+bindsym $mod+7 workspace number $ws7
+bindsym $mod+8 workspace number $ws8
+bindsym $mod+9 workspace number $ws9
+bindsym $mod+0 workspace number $ws10
+
+# Pindah Jendela ke Workspace (Win + Shift + 1..0)
+bindsym $mod+Shift+1 move container to workspace number $ws1
+bindsym $mod+Shift+2 move container to workspace number $ws2
+bindsym $mod+Shift+3 move container to workspace number $ws3
+bindsym $mod+Shift+4 move container to workspace number $ws4
+bindsym $mod+Shift+5 move container to workspace number $ws5
+bindsym $mod+Shift+6 move container to workspace number $ws6
+bindsym $mod+Shift+7 move container to workspace number $ws7
+bindsym $mod+Shift+8 move container to workspace number $ws8
+bindsym $mod+Shift+9 move container to workspace number $ws9
+bindsym $mod+Shift+0 move container to workspace number $ws10
+
+# Special Workspace / Scratchpad (Win + F & Win + Shift + F)
+bindsym $mod+f scratchpad show
+bindsym $mod+Shift+f move scratchpad
+
+# ==========================================
+# 4. SISTEM & RELOAD CONFIG
+# ==========================================
+
+# Reload config (Win + Shift + R)
+bindsym $mod+Shift+r restart
+
+# Keluar dari i3 / Logout (Win + Shift + E)
+bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'Keluar dari i3?' -B 'Ya, Keluar' 'i3-msg exit'"
+
+# Kontrol Volume & Brightness Bawaan
+set $refresh_i3status killall -SIGUSR1 i3status
+bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +10% && $refresh_i3status
+bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -10% && $refresh_i3status
+bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
+
+# ==========================================
+# 5. VISUAL, GAPS & BORDER (LIQUID THEME)
+# ==========================================
+
+# Jarak antar jendela (Gaps ala Hyprland)
+gaps inner 10
+gaps outer 12
+
+# Hilangkan titlebar & pasang border tipis 2px
+default_border pixel 0
+default_floating_border pixel 0
+for_window [all] border pixel 0
+
+# Warna Border (Violet aktif, Sky Blue tidak aktif)
+client.focused          #7c3aed #7c3aed #ffffff #ec4899   #8b5cf6
+client.focused_inactive #38bdf8 #1e1b4b #cbd5e1 #38bdf8   #38bdf8
+client.unfocused        #38bdf8 #1e1b4b #cbd5e1 #38bdf8   #38bdf8
+client.urgent           #ec4899 #ec4899 #ffffff #ec4899   #ec4899
+
+# ==========================================
+# 6. AUTOSTART (PICOM, AUTOTILING, NETWORK)
+# ==========================================
+
+#exec_always --no-startup-id picom --config ~/.config/picom/picom.conf -b
+#exec_always --no-startup-id autotiling
+exec --no-startup-id picom --config ~/.config/picom/picom.conf -b
+exec --no-startup-id autotiling
+exec --no-startup-id ~/.local/share/xborder/xborders --border-radius 14 --border-width 3 --border-rgba "#a855f7ff"
+exec_always --no-startup-id feh --bg-fill "$HOME/Gambar/Dinding Ketas/channel.jpg"
+exec_always --no-startup-id ~/.config/polybar/launch.sh
+exec --no-startup-id dex --autostart --environment i3
+exec --no-startup-id nm-applet
+exec --no-startup-id dunst
+exec_always --no-startup-id xset s 900 900
+exec_always --no-startup-id "killall -q xfce4-screensaver light-locker mate-screensaver xscreensaver xss-lock; xss-lock --transfer-sleep-lock -- ~/.config/i3/lock.sh"
+
+
+# ==========================================
+# 7. STATUS BAR (I3BAR)
+# ==========================================
+
+#bar {
+#    status_command i3status
+#    position top
+#    colors {
+#        background #121024
+#        statusline #e4e8ff
+#        separator  #7c3aed
+#
+#        focused_workspace  #7c3aed #8b5cf6 #ffffff
+#        active_workspace   #38bdf8 #1e1b4b #ffffff
+#        inactive_workspace #121024 #121024 #a5b4fc
+#        urgent_workspace   #ec4899 #ec4899 #ffffff
+#    }
+#}
+
+# ==========================================
+# 8. SCREENSHOT
+# ==========================================
+
+# Screenshot Area & Copy ke Clipboard (PrintScreen atau Win + Shift + S)
+bindsym Print exec --no-startup-id flameshot gui
+bindsym $mod+Shift+s exec --no-startup-id flameshot gui
+
+# Screenshot Fullscreen langsung simpan ke ~/Gambar (Ctrl + PrintScreen)
+bindsym Ctrl+Print exec --no-startup-id flameshot full -p "$HOME/Gambar"
+
+# ==========================================
+# 9. LOCKSCREEN
+# ==========================================
+
+# Kunci Layar Estetik (Win + L)
+bindsym $mod+l exec --no-startup-id ~/.config/i3/lock.sh
+
+# ==========================================
+# 10. POWER MENU ROFI
+# ==========================================
+
+# Buka Powermenu Rofi (Win + X)
+bindsym $mod+x exec --no-startup-id ~/.config/rofi/powermenu/type-2/powermenu.sh
