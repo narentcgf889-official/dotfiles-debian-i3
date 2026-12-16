@@ -24,17 +24,17 @@ pip install autotiling --break-system-packages
 echo "[3/7] Menginstal xborder (Rounded Border Overlay)..."
 mkdir -p ~/.local/share
 rm -rf ~/.local/share/xborder
-git clone --depth=1 https://github.com ~/.local/share/xborder
+git clone --depth=1 https://github.com/deter0/xborder.git ~/.local/share/xborder
 chmod +x ~/.local/share/xborder/xborders
 
 echo "[4/7] Menginstal font & tema Rofi (adi1090x/rofi)..."
 rm -rf /tmp/rofi-themes
-git clone --depth=1 https://github.com /tmp/rofi-themes
+git clone --depth=1 https://github.com/adi1090x/rofi.git /tmp/rofi-themes
 cp -r /tmp/rofi-themes/fonts/* ~/.local/share/fonts/ 2>/dev/null || true
 fc-cache -fv
 
 echo "[5/7] Menginstal Starship Prompt..."
-curl -sS https://starship.rs | sh -s -- -y
+curl -sS https://starship.rs/install.sh | sh -s -- -y
 
 echo "[6/7] Mengompilasi & menginstal i3lock-color..."
 sudo apt install -y autoconf gcc make pkg-config libpam0g-dev libcairo2-dev \
@@ -43,7 +43,7 @@ sudo apt install -y autoconf gcc make pkg-config libpam0g-dev libcairo2-dev \
     libxcb-util0-dev libxcb-xrm-dev libxkbcommon-dev libxkbcommon-x11-dev \
     libjpeg-dev libgif-dev
 rm -rf /tmp/i3lock-color
-git clone --depth=1 https://github.com /tmp/i3lock-color
+git clone --depth=1 https://github.com/Raymo111/i3lock-color.git /tmp/i3lock-color
 (cd /tmp/i3lock-color && ./install-i3lock-color.sh)
 
 echo "[7/7] Menyalin file konfigurasi..."
