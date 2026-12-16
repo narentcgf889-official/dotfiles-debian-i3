@@ -12,7 +12,7 @@ Konfigurasi desktop **i3wm** dengan tema **Liquid Glass (Blue - Violet - Sky Blu
 
 ## Cara Install di Debian Baru
 ```bash
-git clone https://github.com ~/dotfiles
+git clone https://github.com/narentcgf889-official/dotfiles-debian-i3 ~/dotfiles
 cd ~/dotfiles
 chmod +x install.sh
 ./install.sh
